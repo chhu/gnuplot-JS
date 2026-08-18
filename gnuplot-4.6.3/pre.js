@@ -30,15 +30,14 @@ self.addEventListener('message', function(e) {
         FS.deleteFile(name);
       var arrc = content;
       if (typeof(content) == "string")
-        arrc = Module['intArrayFromString'](content, true);
-      FS.createDataFile('/', name, arrc);
+        arrc = intArrayFromString(content, true);
+      FS.createFile('/', name, arrc, true, true);
       result['content'] = 'OK';
       self.postMessage(result);
       break;
 
     case 'getFile':
-      var file = FS.findObject(name);
-      result['content'] = file.contents || 0;
+      result['content'] = FS.readFile(name) || 0;
       self.postMessage(result);
       break;
 
