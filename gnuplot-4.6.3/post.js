@@ -8,10 +8,9 @@ self['FS'] = FS;
 self['FS']['root'] = FS.root;
 self['FS']['deleteFile'] = FS.deleteFile;
 self['FS']['findObject'] = FS.findObject;
-self['FS']['createDataFile'] = FS.createDataFile;
+self['FS']['createFile'] = FS.createFile;
 self['FS']['getFileContents'] = function(name) {
-    var file = FS.findObject(name);
-    if (!file) return null;
-    return file.contents;
+    if (!FS.findObject(name)) return null;
+    return FS.readFile(name);
 };
 
